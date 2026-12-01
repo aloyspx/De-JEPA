@@ -125,3 +125,16 @@ Omit `--checkpoint` for the from-scratch baseline. Add `--augmentation msd` for 
 ## Expected results
 
 With the paper corpus, preprocessing, folds, and hardware, the reported BTCV mean Dice is 66.4 for linear probing, 74.1 for nonlinear probing, and 80.7 for fine-tuning. The 1-shot BTCV result is 46.6 for linear probing and 43.4 for fine-tuning. Exact values remain subject to dataset versions, preprocessing, CUDA kernels, and random seeds.
+
+## Citation
+
+@InProceedings{dejepa,
+        author = { Portafaix, Aloys AND Kadoury, Samuel},
+        title = { { DeJEPA: Non-Contrastive Self-Supervised Learning for Voxel-Level Representations } },
+        booktitle = {Medical Image Computing and Computer Assisted Intervention -- MICCAI 2026 Workshops and Challenges},
+        year = {2026},
+        publisher = {Springer Nature Switzerland},
+        volume = {LNCS 17272},
+        month = {pending},
+        page = {pending}
+}
