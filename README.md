@@ -69,7 +69,24 @@ Each split is a JSON file with digit-only subject identifiers:
 }
 ```
 
-Use the five published BTCV folds and three published MSD folds to compare directly with the paper. Few-shot experiments use separate 1-, 5-, and 10-case training splits and are repeated over three splits.
+The BTCV fold 0 split is provided in `splits/btcv_fold0.json` (23 training, 1 validation and 6 test cases). Few-shot experiments use separate 1-, 5-, and 10-case training splits and are repeated over three splits.
+
+## Pretrained weights
+
+The λ = 0.001 encoder from the paper (100,000 steps) is available as [`dejepa_fpn3d.ckpt`](https://github.com/aloyspx/De-JEPA/releases/download/v1.0/dejepa_fpn3d.ckpt) (199 MB). It contains the FPN backbone and the projector, and loads directly with `--checkpoint`:
+
+```bash
+python train.py \
+  --stage probe \
+  --checkpoint dejepa_fpn3d.ckpt \
+  --data /path/to/BTCV \
+  --split splits/btcv_fold0.json \
+  --output runs/btcv/probe/fold_0
+```
+
+SHA-256: `2cb20c8ed6d04cc5e1ba3fa240dbc8801fec3c8e6d004e033eb0fc84b073136a`
+
+The weights are for research use only and are not intended for clinical use. See [License](#license) for their terms and training data.
 
 ## Pretraining
 
@@ -91,7 +108,7 @@ python train.py \
   --stage probe \
   --checkpoint runs/pretrain/final.ckpt \
   --data /path/to/BTCV \
-  --split /path/to/splits/split_0.json \
+  --split splits/btcv_fold0.json \
   --output runs/btcv/probe/fold_0
 ```
 
@@ -116,7 +133,7 @@ python train.py \
   --stage finetune \
   --checkpoint runs/pretrain/final.ckpt \
   --data /path/to/BTCV \
-  --split /path/to/splits/split_0.json \
+  --split splits/btcv_fold0.json \
   --output runs/btcv/finetune/fold_0
 ```
 
@@ -125,6 +142,12 @@ Omit `--checkpoint` for the from-scratch baseline. Add `--augmentation msd` for 
 ## Expected results
 
 With the paper corpus, preprocessing, folds, and hardware, the reported BTCV mean Dice is 66.4 for linear probing, 74.1 for nonlinear probing, and 80.7 for fine-tuning. The 1-shot BTCV result is 46.6 for linear probing and 43.4 for fine-tuning. Exact values remain subject to dataset versions, preprocessing, CUDA kernels, and random seeds.
+
+## License
+
+The code is released under the [MIT License](LICENSE). The backbone, probing heads and sliding-window inference are based on [vox2vec](https://github.com/mishgon/vox2vec) (MIT).
+
+The pretrained weights are released separately under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/), for non-commercial research only. They were trained on FLARE'23, TotalSegmentator, LIDC-IDRI, LUNA16, STOIC'21, TCIA COVID-19 and HNSCC, obtained through [VoCo-10k](https://huggingface.co/datasets/Luffy503/VoCo-10k). No training data is distributed here, and each dataset remains under its own terms. For any concern about the weights, please open an issue.
 
 ## Citation
 ```

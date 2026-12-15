@@ -276,7 +276,11 @@ class SegmentationDataModule(pl.LightningDataModule):
                 b_max=1.0,
                 clip=True,
             ),
-            CropForegroundd(keys=keys, source_key="mask"),
+            # The crop coordinates are unused, and their type differs between fresh and
+            # cached samples, which breaks batching while the cache is being filled.
+            CropForegroundd(
+                keys=keys, source_key="mask", start_coord_key=None, end_coord_key=None
+            ),
         ]
         if training:
             transforms.append(
