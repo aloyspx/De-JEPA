@@ -145,7 +145,7 @@ With the paper corpus, preprocessing, folds, and hardware, the reported BTCV mea
 
 ## License
 
-The code is released under the [MIT License](LICENSE). The backbone, probing heads and sliding-window inference are based on [vox2vec](https://github.com/mishgon/vox2vec) (MIT).
+The code is released under the [MIT License](LICENSE). The backbone, probing heads and sliding-window inference are based on [vox2vec](https://github.com/mishgon/vox2vec) (MIT, see [THIRD_PARTY_LICENSES](THIRD_PARTY_LICENSES)).
 
 The pretrained weights are released separately under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/), for non-commercial research only. They were trained on FLARE'23, TotalSegmentator, LIDC-IDRI, LUNA16, STOIC'21, TCIA COVID-19 and HNSCC, obtained through [VoCo-10k](https://huggingface.co/datasets/Luffy503/VoCo-10k). No training data is distributed here, and each dataset remains under its own terms. For any concern about the weights, please open an issue.
 
